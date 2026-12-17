@@ -12,7 +12,7 @@ from src.llm_client import generate_with_ollama
 
 DEFAULT_MODEL = "qwen2.5:3b"
 
-RELEVANCE_THRESHOLD = 0.0
+RELEVANCE_THRESHOLD = None
 
 INSUFFICIENT_INFORMATION = (
     "The provided research paper does not contain enough "
@@ -58,8 +58,9 @@ information to answer this question.
 # STEP 1 - CHECK RETRIEVAL EVIDENCE
 # =========================================================
 
+
 def check_retrieval_evidence(retrieved_chunks):
-    """Check whether retrieved chunks contain relevant evidence."""
+    """Check whether retrieved chunks contain valid ranking evidence."""
 
     if not retrieved_chunks:
         return {
@@ -94,17 +95,15 @@ def check_retrieval_evidence(retrieved_chunks):
 
     highest_score = max(valid_scores)
 
-    supported = highest_score >= RELEVANCE_THRESHOLD
+    # Cross-Encoder scores are ranking scores.
+    # Negative values can still represent relevant passages.
+    supported = True
 
     return {
         "supported": supported,
         "highest_score": highest_score,
         "threshold": RELEVANCE_THRESHOLD,
-        "reason": (
-            "Relevant retrieval evidence found."
-            if supported
-            else "Retrieved evidence is below the relevance threshold."
-        )
+        "reason": "Valid Cross-Encoder ranking evidence found."
     }
 
 

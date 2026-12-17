@@ -86,17 +86,15 @@ def test_check_retrieval_evidence_uses_highest_score():
     assert result["highest_score"] == 0.91
 
 
-def test_check_retrieval_evidence_with_negative_score(monkeypatch):
-    monkeypatch.setattr(rag, "RELEVANCE_THRESHOLD", 0.0)
-
+def test_check_retrieval_evidence_with_negative_score():
     chunks = [
         {"cross_encoder_score": -0.25}
     ]
 
     result = rag.check_retrieval_evidence(chunks)
 
-    assert result["supported"] is False
-
+    assert result["supported"] is True
+    assert result["highest_score"] == -0.25
 
 # =========================================================
 # TEST 2 - VALID SOURCE LABELS
