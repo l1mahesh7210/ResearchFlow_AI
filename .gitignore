@@ -1,0 +1,54 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Uploaded research documents
+data/uploads/
+
+# Generated RAG data
+data/processed/
+
+# Local databases
+database/*
+!database/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# FAISS and vector storage
+vector_store/*
+!vector_store/.gitkeep
+*.bin
+*.index
+
+# Downloaded ML models and checkpoints
+models/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+
+# Logs and temporary files
+*.log
+logs/
+temp/
+tmp/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
