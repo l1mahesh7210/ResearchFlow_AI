@@ -1,4 +1,5 @@
 
+import os
 import json
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
@@ -8,7 +9,10 @@ from urllib.error import URLError, HTTPError
 # OLLAMA CONFIGURATION
 # =========================================================
 
-OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_BASE_URL = os.getenv(
+    "OLLAMA_BASE_URL",
+    "http://localhost:11434"
+).rstrip("/")
 
 DEFAULT_MODEL = "qwen2.5:3b"
 
